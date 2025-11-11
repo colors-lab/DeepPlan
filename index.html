@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepPlan Project</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple scroll-spy and smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-link {
+            @apply px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white;
+        }
+        .nav-link.active {
+            @apply bg-gray-900 text-white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header / Navigation -->
+    <nav class="bg-gray-800 text-white p-4 fixed w-full z-10 top-0 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold">DeepPlan Project</div>
+            <div class="hidden md:block">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#work" class="nav-link">Work Packages</a>
+                <a href="#team" class="nav-link">Team</a>
+                <a href="#publications" class="nav-link">Publications</a>
+            </div>
+            <!-- Mobile Menu Button (simple) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="md:hidden hidden mt-2">
+            <a href="#home" class="block nav-link active">Home</a>
+            <a href="#about" class="block nav-link">About</a>
+            <a href="#work" class="block nav-link">Work Packages</a>
+            <a href="#team" class="block nav-link">Team</a>
+            <a href="#publications" class="block nav-link">Publications</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container mx-auto px-4 pt-20">
+
+        <!-- Home / Hero Section -->
+        <section id="home" class="pt-12 pb-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">
+                DeepPlan: Learning Multilevel Abstractions for Robotic Planning
+            </h1>
+            <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mt-2">
+                Öğrenilen Çok Seviyeli Soyutlama ile Robotlarda Üst Düzey Planlama (ÖRÜS-Plan)
+            </h2>
+            
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white p-4 rounded-lg shadow-md text-left min-w-[250px]">
+                    <div class="font-bold text-blue-600">Funded by</div>
+                    <div class="text-lg">TÜBİTAK 1001</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-left min-w-[250px]">
+                    <div class="font-bold text-blue-600">Project No</div>
+                    <div class="text-lg">124E227</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-left min-w-[250px]">
+                    <div class="font-bold text-blue-600">Institution</div>
+                    <div class="text-lg">Boğaziçi Üniversitesi</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-left min-w-[250px]">
+                    <div class="font-bold text-blue-600">Duration (24 Months)</div>
+                    <div class="text-lg">Nov 2024 - Nov 2026</div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: 50%"></div>
+                    </div>
+                    <div class="text-sm text-gray-600">Currently in month 12</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Project Aim -->
+        <section id="about" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8">Project Aim</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl mx-auto">
+                <p class="text-lg leading-relaxed">
+                    This project proposes a lifelong cognitive robot architecture that can make, verify, and monitor plans using learnable, multi-level abstractions. 
+                </p>
+                <p class="text-lg leading-relaxed mt-4">
+                    Our goal is to enable robots to discover both high-level, discrete object and action categories (symbols) and low-level, continuous predictive models. By combining these, the robot can perform high-level planning for complex tasks while also verifying the plan's feasibility in the continuous, real world. This dual system allows for efficient planning and robust execution, handling failures by re-planning at either the symbolic or continuous level.
+                </p>
+            </div>
+        </section>
+
+        <!-- Work Packages (IPs) -->
+        <section id="work" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8">Work Packages</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- IP1 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="text-sm font-bold text-blue-600">IP1</div>
+                    <h3 class="text-xl font-semibold mt-1 mb-2">Robot Experiment Environment</h3>
+                    <p class="text-gray-700">
+                        Developing the functional simulation and real-world robot environments (using xArm robot) for learning experiments, including depth sensor modeling and basic action programming.
+                    </p>
+                </div>
+                <!-- IP2 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="text-sm font-bold text-blue-600">IP2</div>
+                    <h3 class="text-xl font-semibold mt-1 mb-2">Object & Action Category Discovery</h3>
+                    <p class="text-gray-700">
+                        Discovering high-level symbolic representations for complex objects (like cups, drawers) and action primitives (like push, grasp, pull) from sensorimotor data.
+                    </p>
+                </div>
+                <!-- IP3 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="text-sm font-bold text-blue-600">IP3</div>
+                    <h3 class="text-xl font-semibold mt-1 mb-2">Multi-Level Planning & Verification</h3>
+                    <p class="text-gray-700">
+                        Using the discovered symbols for high-level symbolic planning and low-level continuous models for plan verification, control, and re-planning when failures occur.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section id="team" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8">The Team</h2>
+            <!-- New single-line structure -->
+            <div class="flex flex-wrap justify-center gap-6">
+                
+                <!-- Instructor Card -->
+                <div class="bg-white rounded-lg shadow-lg w-56 text-center p-4">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 bg-gray-200" src="https://placehold.co/200x200/EBF8FF/7F9CF5?text=EU" alt="Headshot of Emre Uğur">
+                    <h3 class="text-lg font-semibold">Emre Uğur</h3>
+                    <p class="text-sm text-blue-600">Instructor</p>
+                    <a href="https://emreugur.org/" target="_blank" class="text-sm text-blue-500 hover:underline mt-1 inline-block">Personal Website</a>
+                </div>
+
+                <!-- Researcher 1 -->
+                <div class="bg-white rounded-lg shadow-lg w-56 text-center p-4">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 bg-gray-200" src="https://placehold.co/200x200/F0FFF4/48BB78?text=FD" alt="Mock team member Fatih Doğangün">
+                    <h3 class="text-lg font-semibold">Fatih Doğangün</h3>
+                    <p class="text-sm text-gray-600">Researcher</p>
+                </div>
+
+                <!-- Researcher 2 -->
+                <div class="bg-white rounded-lg shadow-lg w-56 text-center p-4">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 bg-gray-200" src="https://placehold.co/200x200/FFFBEB/D69E2E?text=SB" alt="Mock team member Serdar Bahar">
+                    <h3 class="text-lg font-semibold">Serdar Bahar</h3>
+                    <p class="text-sm text-gray-600">Researcher</p>
+                </div>
+
+                <!-- Researcher 3 -->
+                <div class="bg-white rounded-lg shadow-lg w-56 text-center p-4">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 bg-gray-200" src="https://placehold.co/200x200/FFF5F7/ED64A6?text=BK" alt="Mock team member Berke Kartal">
+                    <h3 class="text-lg font-semibold">Berke Kartal</h3>
+                    <p class="text-sm text-gray-600">Researcher</p>
+                </div>
+
+                <!-- Researcher 4 -->
+                <div class="bg-white rounded-lg shadow-lg w-56 text-center p-4">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 bg-gray-200" src="https://placehold.co/200x200/FFF5F7/ED64A6?text=BK" alt="Mock team member Burcu Kılıç">
+                    <h3 class="text-lg font-semibold">Burcu Kılıç</h3>
+                    <p class="text-sm text-gray-600">Researcher</p>
+                </div>
+
+                <!-- Researcher 5 -->
+                <div class="bg-white rounded-lg shadow-lg w-56 text-center p-4">
+                    <img class="w-24 h-24 rounded-full mx-auto mb-3 bg-gray-200" src="https://placehold.co/200x200/E6FFFA/38B2AC?text=RK" alt="Mock team member Refika Kalyoncu">
+                    <h3 class="text-lg font-semibold">Refika Kalyoncu</h3>
+                    <p class="text-sm text-gray-600">Researcher</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section id="publications" class="my-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8">Publications</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl mx-auto">
+                <ul class="list-disc list-inside space-y-6">
+                    <!-- Publication 1 -->
+                    <li class="text-lg">
+                        <a href="https://emreugur.org/papers/Kilic-2025-SIU.pdf" target="_blank" class="font-semibold text-blue-700 hover:underline">Learning Action Primitives in Manipulation Robots.</a>
+                        <span class="block text-base text-gray-700 mt-1">B Kılıç, A Ahmetoğlu, E Uğur. (2025). 2025 33rd Signal Processing and Communications Applications Conference (SIU).</span>
+                        <span class="text-sm font-medium bg-green-100 text-green-800 py-0.5 px-2 rounded">National Conference</span>
+                    </li>
+                    
+                    <!-- Publication 2 (was Pub 1) -->
+                    <li class="text-lg">
+                        <a href="https://arxiv.org/pdf/2505.18248" target="_blank" class="font-semibold text-blue-700 hover:underline">Predictability-Based Curiosity-Guided Action Symbol Discovery.</a>
+                        <span class="block text-base text-gray-700 mt-1">B Kilic, A Ahmetoglu, E Ugur. (2025). ICDL </span>
+                        <span class="text-sm font-medium bg-blue-100 text-blue-800 py-0.5 px-2 rounded">International Conference</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 text-center p-6 mt-16">
+        <p>&copy; 2025 DeepPlan Project Team - Boğaziçi Üniversitesi</p>
+    </footer>
+
+    <script>
+        // Simple mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Simple scroll-spy (highlighting nav links)
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) { // Adjust offset
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') == `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
